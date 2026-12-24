@@ -1485,3 +1485,15 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+/* ---------- Demo dashboard ---------- */
+
+.demo-note {
+  position: relative;
+  z-index: 1; /* Above the flying pages */
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #14213d;
+}

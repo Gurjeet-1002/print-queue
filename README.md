@@ -4,6 +4,8 @@ A website for sending PDFs to a print shop, instead of sending them on WhatsApp.
 
 **Live website:** https://gurjeet-print-queue.netlify.app
 
+**Try the shopkeeper's dashboard:** https://gurjeet-print-queue.netlify.app/demo (sample orders, no login)
+
 ![The order page with a PDF chosen and its preview](docs/order.png)
 
 ## The problem

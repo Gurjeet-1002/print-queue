@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Demo dashboard | Print Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M10 13V7h12v6M10 21H7v-8h18v8h-3M10 18h12v7H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <span class="logo">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg>
+      Print Queue
+    </span>
+    <div class="actions">
+      <button id="theme-button" class="button" type="button">Dark mode</button>
+      <button id="alerts-button" class="button" type="button" hidden></button>
+      <button id="logout-button" class="button" type="button" hidden>Restart demo</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="loading" class="hint">Loading the dashboard...</p>
+
+    <p class="demo-note"><strong>This is a demo.</strong> The customers and orders are invented. Try every button: your changes stay on this page and disappear when you refresh.</p>
+
+    <!-- dashboard.js needs a login form. The demo never shows it. -->
+    <section id="login-card" hidden>
+      <form id="login-form"></form>
+      <p id="login-message"></p>
+    </section>
+
+    <section id="orders-section" hidden>
+      <div class="dashboard-hero">
+        <div>
+          <h1 data-animate-text>Orders</h1>
+          <dl class="stats">
+            <div><dt>Waiting</dt><dd id="stat-waiting">0</dd></div>
+            <div><dt>Ready</dt><dd id="stat-ready">0</dd></div>
+            <div><dt>Collected today</dt><dd id="stat-collected">0</dd></div>
+            <div><dt>Earned today</dt><dd id="stat-earned">₹0</dd></div>
+          </dl>
+        </div>
+        <!-- This printer moves only while an order is printing -->
+        <div id="shop-printer" class="scene small idle" data-printer aria-hidden="true"></div>
+      </div>
+
+      <div class="orders-top">
+        <div class="actions">
+          <button class="button" type="button" data-view="active">Active</button>
+          <button class="button" type="button" data-view="finished">Finished</button>
+        </div>
+        <div class="field search">
+          <label for="search">Find by token, name or phone</label>
+          <input id="search" type="search" autocomplete="off">
+        </div>
+      </div>
+      <p id="orders-message" class="hint" role="status"></p>
+
+      <div id="board" class="board">
+        <section class="column">
+          <h2>New <span class="count" data-count="new">0</span></h2>
+          <div class="column-list" data-list="new"></div>
+        </section>
+        <section class="column">
+          <h2>Printing <span class="count" data-count="printing">0</span></h2>
+          <div class="column-list" data-list="printing"></div>
+        </section>
+        <section class="column">
+          <h2>Ready <span class="count" data-count="ready">0</span></h2>
+          <div class="column-list" data-list="ready"></div>
+        </section>
+      </div>
+      <div id="finished-list" class="finished-list" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="pdf-panel" class="pdf-panel" aria-labelledby="pdf-title">
+    <div class="panel-top">
+      <button class="button" type="button" data-close>← Back</button>
+      <h2 id="pdf-title"></h2>
+      <div class="actions">
+        <a id="pdf-link" class="button" target="_blank">Open in new tab</a>
+        <button id="print-button" class="button primary" type="button">Print</button>
+      </div>
+    </div>
+    <p id="pdf-message" role="status"></p>
+    <iframe id="pdf-frame" title="PDF of this order"></iframe>
+  </dialog>
+
+  <dialog id="chat-panel" class="chat-panel" aria-labelledby="chat-title">
+    <div class="panel-top">
+      <button class="button" type="button" data-close>← Back</button>
+      <h2 id="chat-title"></h2>
+    </div>
+    <p id="chat-empty" class="hint">No messages yet. The customer sees your message on their tracking page.</p>
+    <ul id="chat-list" class="chat-list" aria-live="polite"></ul>
+    <form id="chat-form" class="chat-form">
+      <div class="replies">
+        <button type="button" data-reply>When will you collect your print?</button>
+        <button type="button" data-reply>Your print is ready. Please collect it today.</button>
+        <button type="button" data-reply>There is a problem with your PDF. Please call the shop.</button>
+      </div>
+      <label for="message">Your message</label>
+      <div class="chat-row">
+        <input id="message" name="message" type="text" maxlength="500" autocomplete="off" required>
+        <button class="button primary" type="submit">Send</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One order. dashboard.js copies this for every order. -->
+  <template id="order-template">
+    <article class="order">
+      <div class="order-top">
+        <h3 data-field="token"></h3>
+        <span data-field="status"></span>
+        <strong data-field="price"></strong>
+      </div>
+      <p class="notice" data-field="notice"></p>
+      <p class="notice warning" data-field="warning"></p>
+      <p><strong data-field="customer"></strong> <span data-field="phone"></span></p>
+      <p data-field="options"></p>
+      <p class="hint"><span data-field="file"></span><br><span data-field="time"></span></p>
+      <div class="actions">
+        <a class="button" data-action="call">Call</a>
+        <a class="button" data-action="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="button" type="button" data-action="chat">Chat</button>
+      </div>
+      <div class="actions" data-field="steps">
+        <button class="button primary" type="button" data-action="next"></button>
+        <button class="button" type="button" data-action="open">View and print</button>
+        <button class="button danger" type="button" data-action="stop"></button>
+      </div>
+    </article>
+  </template>
+
+  <!-- demo.js takes the place of Supabase, config.js and push.js -->
+  <script src="demo.js"></script>
+  <script src="ui.js"></script>
+  <script src="effects.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
