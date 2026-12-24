@@ -52,6 +52,7 @@ flowchart LR
 - Row Level Security lets only the shop owner read orders and open PDFs.
 - Customers open an order with a long random tracking code, not the token number.
 - PDFs are deleted when an order is collected, cancelled or not collected.
+- Names, phone numbers, file names and chats are deleted 30 days after an order is finished. A [privacy note](https://gurjeet-print-queue.netlify.app/privacy) explains this to customers.
 - Uploads are limited to PDFs of up to 20 MB, 60 per hour and 800 MB in total.
 - The key in `website/config.js` is Supabase's publishable key, which is meant to be public. No secret keys are in this repository.
 
@@ -63,7 +64,7 @@ flowchart LR
 
 ## Run your own copy
 
-1. Create a Supabase project. In the SQL Editor, run the files in `supabase/` in this order: `setup.sql`, `limits.sql`, `upgrade.sql`, `alerts.sql`. Before running `alerts.sql`, replace the project address and publishable key in it with yours.
+1. Create a Supabase project. In the SQL Editor, run the files in `supabase/` in this order: `setup.sql`, `limits.sql`, `upgrade.sql`, `alerts.sql`, `privacy.sql`. Before running `alerts.sql`, replace the project address and publishable key in it with yours.
 2. Put the same address and key in `website/config.js`.
 3. In Supabase, open Authentication, add a user for the shop owner, then run:
    ```sql

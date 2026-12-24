@@ -1097,6 +1097,18 @@ main.narrow > section:not(.panel) {
   margin-top: 28px;
 }
 
+main.narrow > section:not(.panel) > p {
+  margin-top: 8px;
+}
+
+.plain-list {
+  padding-left: 20px;
+}
+
+.plain-list li + li {
+  margin-top: 8px;
+}
+
 main.narrow > section h2 {
   display: flex;
   align-items: center;

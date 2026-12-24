@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy note | Print Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M10 13V7h12v6M10 21H7v-8h18v8h-3M10 18h12v7H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg>
+      Print Queue
+    </a>
+    <div class="actions">
+      <a id="my-orders-link" class="button" href="orders.html">My orders</a>
+      <button id="theme-button" class="button" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <a class="back" href="index.html">← Back</a>
+    <h1 data-animate-text>Privacy note</h1>
+    <p>What Print Queue saves when you order, who sees it, and when it is deleted.</p>
+
+    <section>
+      <h2>What we save</h2>
+      <ul class="plain-list">
+        <li>Your name and mobile number</li>
+        <li>Your PDF and its file name</li>
+        <li>Your print options, price and order times</li>
+        <li>Messages between you and the shop</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why we need it</h2>
+      <p>The shop uses it to print your order and to call or message you about it. If a print is not collected, your number helps the shop decide whether to ask for payment first next time.</p>
+    </section>
+
+    <section>
+      <h2>Who can see it</h2>
+      <p>The shop can see your order after logging in. Anyone who has your tracking link can see that order and its messages, but not your name, mobile number or PDF. Share the link only with people you trust.</p>
+      <p>We don't sell your details or use them for advertising.</p>
+    </section>
+
+    <section>
+      <h2>When it is deleted</h2>
+      <ul class="plain-list">
+        <li><strong>Your PDF:</strong> when the shop marks the order collected, cancelled or not collected. If you cancel it yourself, the PDF is deleted when the shop next uses its dashboard.</li>
+        <li><strong>Your name, mobile number, file name and messages:</strong> about 30 days after the order is finished.</li>
+        <li><strong>What stays:</strong> the token, print options, price and dates, without your name or number.</li>
+      </ul>
+      <p>To have your details deleted sooner, ask the shop and give your token.</p>
+    </section>
+
+    <section>
+      <h2>On your device</h2>
+      <p>Your browser remembers your order list, the messages you have read, and your dark mode and alert choices. To remove the list, open <a href="orders.html">My orders</a> and choose Clear this list.</p>
+    </section>
+
+    <section>
+      <h2>Services we use</h2>
+      <p>Supabase stores the orders and PDFs. Netlify runs the website. Google Fonts and jsDelivr supply fonts and code. Like any website, these services can see your IP address when you visit.</p>
+    </section>
+
+    <p class="hint">Last updated: 24 December 2026</p>
+  </main>
+
+  <script src="ui.js"></script>
+  <script src="effects.js"></script>
+</body>
+</html>
