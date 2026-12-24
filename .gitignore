@@ -7,3 +7,6 @@ PROJECT_NOTES.md
 .claude/
 .netlify/
 node_modules/
+
+# Demo video (too large for GitHub)
+demo/
