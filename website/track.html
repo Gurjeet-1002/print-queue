@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track your order | Print Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M10 13V7h12v6M10 21H7v-8h18v8h-3M10 18h12v7H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg>
+      Print Queue
+    </a>
+    <div class="actions">
+      <a id="my-orders-link" class="button" href="orders.html">My orders</a>
+      <button id="theme-button" class="button" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <a class="back" href="orders.html">← Back</a>
+    <h1>Track your order</h1>
+
+    <section class="panel">
+      <div id="track-result" hidden>
+        <div class="track-top">
+          <div>
+            <p class="hint">Your token</p>
+            <p id="track-token" class="token"></p>
+          </div>
+          <span id="track-status" class="badge"></span>
+        </div>
+        <p id="track-details" class="hint"></p>
+
+        <ol id="timeline" class="timeline">
+          <li data-step="new">Order received</li>
+          <li data-step="printing">Printing</li>
+          <li data-step="ready">Ready to collect</li>
+        </ol>
+
+        <p id="track-total">Total to pay at the counter: <strong id="track-price"></strong></p>
+      </div>
+      <p id="track-message" role="status">Loading your order...</p>
+      <div id="track-actions" class="actions" hidden>
+        <button id="alerts-button" class="button" type="button"></button>
+        <button id="cancel-button" class="button danger" type="button">Cancel order</button>
+      </div>
+    </section>
+
+    <section id="chat" class="panel" hidden>
+      <h2>Message the shop</h2>
+      <p id="chat-empty" class="hint">Ask a question, or tell the shop when you will come.</p>
+      <ul id="chat-list" class="chat-list" aria-live="polite"></ul>
+      <form id="chat-form" class="chat-form">
+        <div class="replies">
+          <button type="button" data-reply>Please print it, I will collect it today.</button>
+          <button type="button" data-reply>I can't come today. Please don't print it yet.</button>
+        </div>
+        <label for="message">Your message</label>
+        <div class="chat-row">
+          <input id="message" name="message" type="text" maxlength="500" autocomplete="off" required>
+          <button class="button primary" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="effects.js"></script>
+  <script src="track.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My orders | Print Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M10 13V7h12v6M10 21H7v-8h18v8h-3M10 18h12v7H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg>
+      Print Queue
+    </a>
+    <div class="actions">
+      <button id="theme-button" class="button" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <a class="back" href="index.html">← Back</a>
+    <h1 data-animate-text>My orders</h1>
+    <p id="orders-message" role="status">Loading your orders...</p>
+
+    <section data-group="ready" hidden>
+      <h2>Ready to collect <span class="count"></span></h2>
+      <ul class="order-rows"></ul>
+    </section>
+    <section data-group="progress" hidden>
+      <h2>In progress <span class="count"></span></h2>
+      <ul class="order-rows"></ul>
+    </section>
+    <section data-group="collected" hidden>
+      <h2>Collected <span class="count"></span></h2>
+      <ul class="order-rows"></ul>
+    </section>
+    <section data-group="closed" hidden>
+      <h2>Cancelled or not collected <span class="count"></span></h2>
+      <ul class="order-rows"></ul>
+    </section>
+
+    <div class="actions">
+      <a class="button primary" href="index.html">Place a new order</a>
+      <button id="forget-button" class="button" type="button" hidden>Clear this list</button>
+    </div>
+    <p class="hint">This list is saved only on this device. On a shared computer, clear it when you finish.</p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="effects.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>

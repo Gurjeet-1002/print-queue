@@ -1,0 +1,9 @@
+# Private work log
+PROJECT_NOTES.md
+
+# Secrets and computer files
+.env*
+.DS_Store
+.claude/
+.netlify/
+node_modules/

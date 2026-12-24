@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print Queue poster</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap">
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 210mm; height: 296mm; margin: 0 auto; padding: 18mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: #1d4ed8; color: #fff;
+      font-family: "Atkinson Hyperlegible Next", sans-serif;
+      print-color-adjust: exact; -webkit-print-color-adjust: exact;
+    }
+    h1 { font: 700 25mm/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
+    .intro { margin-top: 6mm; font-size: 7mm; }
+    .ticket { display: flex; align-items: center; gap: 10mm; padding: 9mm; border-radius: 6mm; background: #f6c453; color: #14213d; }
+    .ticket svg { width: 92mm; flex: none; border-radius: 3mm; }
+    ol { padding-left: 7mm; font-size: 6.4mm; line-height: 1.3; }
+    li + li { margin-top: 6mm; }
+    .address { font-size: 5.6mm; }
+    .address strong { display: block; margin-top: 1mm; font-size: 7.4mm; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Scan to print your PDF</h1>
+    <p class="intro">No app and no account needed.</p>
+  </header>
+  <main class="ticket">
+    <svg role="img" aria-label="QR code for the Print Queue website" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#14213d" d="M4 4.5h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h7M4 5.5h1m5 0h1m4 0h2m1 0h2m1 0h1m3 0h1m4 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m2 0h3m1 0h2m1 0h3m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m6 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h3m2 0h3m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h2m2 0h1m5 0h3m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M15 11.5h1m1 0h2m6 0h3M5 12.5h7m4 0h1m1 0h1m2 0h1m2 0h1m1 0h3m2 0h2m3 0h1M5 13.5h1m5 0h3m1 0h3m1 0h1m3 0h5m2 0h2m1 0h4M4 14.5h1m1 0h1m3 0h3m2 0h3m2 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2M5 15.5h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h2m3 0h4M4 16.5h2m1 0h1m2 0h1m2 0h3m3 0h1m2 0h2m2 0h4m2 0h2m1 0h1M4 17.5h3m4 0h1m5 0h2m1 0h1m3 0h5m1 0h1m2 0h4M4 18.5h1m4 0h2m4 0h2m3 0h1m2 0h1m1 0h2m2 0h2m2 0h3M4 19.5h3m1 0h2m2 0h6m2 0h1m1 0h4m2 0h3m2 0h2M4 20.5h3m3 0h5m3 0h6m3 0h3m1 0h2m3 0h1M5 21.5h5m1 0h2m1 0h2m7 0h3m1 0h1m2 0h2m1 0h2m1 0h1M5 22.5h1m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h2m2 0h5m1 0h2M4 23.5h1m1 0h1m1 0h2m1 0h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h2m2 0h5M8 24.5h4m1 0h2m7 0h3m4 0h1m1 0h3m1 0h1M4 25.5h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m3 0h2m4 0h1m2 0h1m2 0h2m1 0h1M4 26.5h1m2 0h2m1 0h1m1 0h1m5 0h3m1 0h1m1 0h3m1 0h2m1 0h5M4 27.5h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h2m3 0h3m1 0h2m1 0h1m1 0h1M4 28.5h1m4 0h2m2 0h2m1 0h3m1 0h2m4 0h1m1 0h5m3 0h1M12 29.5h1m1 0h1m6 0h1m1 0h2m1 0h3m3 0h1m1 0h3M4 30.5h7m1 0h3m1 0h1m2 0h1m6 0h3m1 0h1m1 0h1m1 0h2M4 31.5h1m5 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h4m3 0h4M4 32.5h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m4 0h1m2 0h6M4 33.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h2m1 0h2m1 0h3m2 0h2m2 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m2 0h1m1 0h1m1 0h5M4 35.5h1m5 0h1m1 0h2m1 0h3m1 0h1m1 0h5m4 0h1m1 0h3M4 36.5h7m4 0h1m7 0h2m1 0h4m1 0h1m3 0h1"/></svg>
+    <ol>
+      <li>Scan with your phone camera.</li>
+      <li>Upload your PDF and choose your options.</li>
+      <li>Show your token and pay at the counter.</li>
+    </ol>
+  </main>
+  <p class="address">Sending from home? Open <strong>gurjeet-print-queue.netlify.app</strong></p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Print Queue Dashboard",
+  "short_name": "Print Queue",
+  "start_url": "dashboard.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

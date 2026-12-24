@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upload a PDF, choose your print options and collect it from the shop with a token.">
+  <title>Print Queue: send your document to print</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M10 13V7h12v6M10 21H7v-8h18v8h-3M10 18h12v7H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg>
+      Print Queue
+    </a>
+    <div class="actions">
+      <a id="my-orders-link" class="button" href="orders.html">My orders</a>
+      <button id="theme-button" class="button" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="order-view">
+      <div class="hero">
+        <div>
+          <h1 data-animate-text>Send your document to print</h1>
+          <p class="intro">Upload a PDF, choose your options and collect it with your token.</p>
+        </div>
+        <div class="scene" data-printer aria-hidden="true"></div>
+      </div>
+
+      <form id="order-form" class="panel order-layout">
+        <div class="order-start">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" maxlength="60" autocomplete="name" pattern=".*\S.*" title="Enter your name" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="phone-hint" required>
+            <p id="phone-hint" class="hint">The shop may call you before printing. Only the shop can see it.</p>
+          </div>
+
+          <div class="field">
+            <label for="file">PDF file</label>
+            <div class="dropzone">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg>
+              <span id="file-name">Drop your PDF here or <u>choose a file</u></span>
+              <input id="file" name="file" type="file" accept=".pdf,application/pdf" aria-describedby="file-message" required>
+            </div>
+            <p id="file-message" class="hint" role="status"></p>
+          </div>
+        </div>
+
+        <!-- Shows the customer's own pages with the chosen print options -->
+        <aside id="preview" class="preview is-empty" aria-label="Print preview">
+          <div id="stack" class="stack">
+            <div id="sheet" class="sheet">
+              <canvas id="front" class="page"></canvas>
+              <canvas id="back" class="page page-back"></canvas>
+              <p class="sheet-empty">Your first page will show here</p>
+            </div>
+          </div>
+          <p id="preview-text" class="hint"></p>
+          <button id="flip-button" class="button" type="button" hidden>Flip the sheet</button>
+        </aside>
+
+        <div class="order-options">
+          <fieldset>
+            <legend>Colour</legend>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="color" value="bw" checked>
+                <span>Black and white<small data-price="bw"></small></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="color" value="color">
+                <span>Colour<small data-price="color"></small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sides</legend>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="sides" value="single" checked>
+                <span>Single-sided<small>One page per sheet</small></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="sides" value="double">
+                <span>Double-sided<small>Two pages per sheet</small></span>
+              </label>
+            </div>
+            <p id="sides-message" class="hint" hidden>This PDF has only one page, so it prints on one side.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="copies">Copies</label>
+            <div class="stepper">
+              <button id="fewer" type="button" aria-label="One copy fewer">−</button>
+              <input id="copies" name="copies" type="number" inputmode="numeric" value="1" min="1" step="1" required>
+              <button id="more" type="button" aria-label="One copy more">+</button>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Pickup</legend>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="pickup" value="shop" checked>
+                <span>I'm at the shop<small>Tell the counter your token</small></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="pickup" value="later">
+                <span>I'll collect it later<small>The shop calls or messages you before printing</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="price">
+            <div>
+              <strong>Total</strong>
+              <p id="price-details" class="hint"></p>
+            </div>
+            <output id="price-total" class="price-total" aria-live="off">₹0</output>
+          </div>
+
+          <button id="submit-button" class="button primary" type="submit">Place order</button>
+          <p id="form-message" class="hint error" role="alert"></p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Shown after the order is saved -->
+    <section id="confirmation" class="confirmation" tabindex="-1" aria-labelledby="confirmation-title" hidden>
+      <h1 id="confirmation-title" data-animate-text>Order placed</h1>
+      <div class="printer">
+        <div class="printer-slot"></div>
+        <div class="ticket-window">
+          <div class="ticket">
+            <p>Your token</p>
+            <p id="token" class="token"></p>
+            <p id="ticket-details"></p>
+            <p>Pay <strong id="final-price"></strong> at the counter</p>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <a id="track-link" class="button primary" href="track.html">Track your order</a>
+        <button id="copy-link" class="button" type="button">Copy tracking link</button>
+        <a class="button" href="index.html">Place another order</a>
+      </div>
+      <p id="next-step"></p>
+      <p class="hint">Find it later in My orders on this device. Copy the link to track it from another device.</p>
+    </section>
+  </main>
+
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="effects.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>
